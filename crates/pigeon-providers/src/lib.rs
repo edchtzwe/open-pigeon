@@ -14,6 +14,10 @@ pub enum ProviderType {
 
 impl ProviderType {
     /// Machine code as stored in `webhook_provider_types.code`.
+    ///
+    /// The code is the only provider identifier Rust owns — it is the dispatch
+    /// key and the join key into `webhook_provider_types`. Display names and
+    /// row ids live in the database; look them up by code, never pin them here.
     pub fn code(&self) -> &'static str {
         match self {
             ProviderType::Discord => "discord",
@@ -23,13 +27,14 @@ impl ProviderType {
         }
     }
 
-    /// Display name as stored in `webhook_provider_types.name`.
-    pub fn name(&self) -> &'static str {
-        match self {
-            ProviderType::Discord => "Discord",
-            ProviderType::Ntfy => "ntfy",
-            ProviderType::Telegram => "Telegram",
-            ProviderType::WhatsApp => "WhatsApp",
+    /// Map a stored `webhook_provider_types.code` back to the dispatch enum.
+    pub fn from_code(code: &str) -> Option<Self> {
+        match code {
+            "discord" => Some(ProviderType::Discord),
+            "ntfy" => Some(ProviderType::Ntfy),
+            "telegram" => Some(ProviderType::Telegram),
+            "whatsapp" => Some(ProviderType::WhatsApp),
+            _ => None,
         }
     }
 }
@@ -47,8 +52,21 @@ mod tests {
     }
 
     #[test]
-    fn display_names() {
-        assert_eq!(ProviderType::Discord.name(), "Discord");
-        assert_eq!(ProviderType::Ntfy.name(), "ntfy");
+    fn from_code_round_trips_every_variant() {
+        for provider in [
+            ProviderType::Discord,
+            ProviderType::Ntfy,
+            ProviderType::Telegram,
+            ProviderType::WhatsApp,
+        ] {
+            assert_eq!(ProviderType::from_code(provider.code()), Some(provider));
+        }
+    }
+
+    #[test]
+    fn from_code_rejects_unknown_codes() {
+        assert_eq!(ProviderType::from_code("sms"), None);
+        assert_eq!(ProviderType::from_code(""), None);
+        assert_eq!(ProviderType::from_code("Discord"), None);
     }
 }

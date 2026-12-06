@@ -1,0 +1,14 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/pigeon-db",
+    "crates/pigeon-history",
+    "crates/pigeon-mcp",
+    "crates/pigeon-providers",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/edchtzwe/open-pigeon"

@@ -8,6 +8,7 @@ repository.workspace = true
 [dependencies]
 rusqlite = { version = "0.37", features = ["bundled"] }
 refinery = { version = "0.10", features = ["rusqlite"] }
+serde = { version = "1", features = ["derive"] }
 
 [dev-dependencies]
 tempfile = "3"

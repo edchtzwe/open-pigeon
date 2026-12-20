@@ -4,3 +4,10 @@ version.workspace = true
 edition.workspace = true
 license.workspace = true
 repository.workspace = true
+
+[dependencies]
+rusqlite = { version = "0.37", features = ["bundled"] }
+refinery = { version = "0.10", features = ["rusqlite"] }
+
+[dev-dependencies]
+tempfile = "3"
